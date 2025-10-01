@@ -30,7 +30,7 @@ public class MatriculaServlet extends HttpServlet {
         try {
             List<Matricula> matriculas = matriculaDAO.listar();
             List<Alumno> alumnos = alumnoDAO.listar();
-            List<PeriodoAcademico> periodos = periodoDAO.listar();
+            List<PeriodoAcademico> periodos = periodoDAO.listarActivos();
 
             request.setAttribute("listaMatriculas", matriculas);
             request.setAttribute("listaAlumnos", alumnos);
@@ -45,17 +45,25 @@ public class MatriculaServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         try {
-            int idAlumno = Integer.parseInt(request.getParameter("idAlumno"));
-            int idPeriodo = Integer.parseInt(request.getParameter("idPeriodo"));
-            Date fechaMatricula = sdf.parse(request.getParameter("fechaMatricula"));
-            String estado = request.getParameter("estado");
+            String action = request.getParameter("action");
 
-            Matricula m = new Matricula(0, idAlumno, idPeriodo, fechaMatricula, estado);
-            matriculaDAO.insertar(m);
+            if ("updateEstado".equals(action)) {
+                int idMatricula = Integer.parseInt(request.getParameter("idMatricula"));
+                String nuevoEstado = request.getParameter("nuevoEstado");
+                matriculaDAO.actualizarEstado(idMatricula, nuevoEstado);
+            } else {
+                int idAlumno = Integer.parseInt(request.getParameter("idAlumno"));
+                int idPeriodo = Integer.parseInt(request.getParameter("idPeriodo"));
+                Date fechaMatricula = sdf.parse(request.getParameter("fechaMatricula"));
+
+                Matricula m = new Matricula(0, idAlumno, idPeriodo, fechaMatricula, "activo");
+                matriculaDAO.insertar(m);
+            }
 
             response.sendRedirect("matriculas");
         } catch (Exception e) {
             throw new ServletException(e);
         }
     }
+
 }

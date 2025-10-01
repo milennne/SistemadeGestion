@@ -2,9 +2,9 @@ package com.example.lab05.model;
 
 public class Evaluacion {
     private int idEvaluacion;
-    private int idCurso; // FK a Curso
-    private String nombre; // examen, práctica, proyecto
-    private double peso;   // porcentaje de la nota final
+    private int idCurso;
+    private String nombre;
+    private double peso;
 
     public Evaluacion() {}
 

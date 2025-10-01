@@ -3,9 +3,9 @@ package com.example.lab05.model;
 
 public class Nota {
     private int idNota;
-    private int idDetalle;     // FK a DetalleMatricula
-    private int idEvaluacion;  // FK a Evaluacion
-    private double nota;       // calificación
+    private int idDetalle;
+    private int idEvaluacion;
+    private double nota;
 
     public Nota() {}
 

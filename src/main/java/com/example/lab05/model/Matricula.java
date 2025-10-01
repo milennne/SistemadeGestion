@@ -4,10 +4,10 @@ import java.util.Date;
 
 public class Matricula {
     private int idMatricula;
-    private int idAlumno; // FK a Alumno
-    private int idPeriodo; // FK a PeriodoAcademico
+    private int idAlumno;
+    private int idPeriodo;
     private Date fechaMatricula;
-    private String estado; // activo, retirado, anulado
+    private String estado;
 
     public Matricula() {}
 

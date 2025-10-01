@@ -8,7 +8,7 @@ public class PeriodoAcademico {
     private String nombrePeriodo;
     private Date fechaInicio;
     private Date fechaFin;
-    private String estado; // activo, cerrado, etc.
+    private String estado;
 
     public PeriodoAcademico() {}
 

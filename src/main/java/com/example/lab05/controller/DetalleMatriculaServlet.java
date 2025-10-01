@@ -49,9 +49,7 @@ public class DetalleMatriculaServlet extends HttpServlet {
         try {
             int idMatricula = Integer.parseInt(request.getParameter("idMatricula"));
             int idCurso = Integer.parseInt(request.getParameter("idCurso"));
-            String estado = request.getParameter("estado");
-
-            DetalleMatricula detalle = new DetalleMatricula(0, idMatricula, idCurso, estado);
+            DetalleMatricula detalle = new DetalleMatricula(0, idMatricula, idCurso, "matriculado");
             detalleDAO.insertar(detalle);
 
             response.sendRedirect("detalleMatricula");

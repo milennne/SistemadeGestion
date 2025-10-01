@@ -6,8 +6,12 @@
     <title>Detalle de Matrículas</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+
 </head>
 <body class="bg-light">
+<jsp:include page="/WEB-INF/navbar.jsp" />
+
 
 <div class="container py-5">
     <div class="text-center mb-4">
@@ -83,11 +87,7 @@
                     </select>
                 </div>
                 <div class="col-md-2">
-                    <label class="form-label fw-semibold">Estado</label>
-                    <select name="estado" class="form-select" required>
-                        <option value="matriculado">Matriculado</option>
-                        <option value="retirado">Retirado</option>
-                    </select>
+                    <input type="hidden" name="estado" value="matriculado"/>
                 </div>
                 <div class="col-12 text-end">
                     <button type="submit" class="btn btn-success px-4">

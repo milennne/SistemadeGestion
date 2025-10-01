@@ -6,8 +6,11 @@
     <title>Gestión de Periodos Académicos</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+
 </head>
 <body class="bg-light">
+<jsp:include page="/WEB-INF/navbar.jsp" />
 
 <div class="container py-5">
     <div class="text-center mb-4">
@@ -43,7 +46,7 @@
                         <td class="text-center">
                             <span class="badge
                                 <c:if test='${p.estado == "activo"}'>bg-success</c:if>
-                                <c:if test='${p.estado == "cerrado"}'>bg-secondary</c:if>">
+                                <c:if test='${p.estado == "inactivo"}'>bg-secondary</c:if>">
                                     ${p.estado}
                             </span>
                         </td>
@@ -73,10 +76,8 @@
                 </div>
                 <div class="col-md-2">
                     <label class="form-label fw-semibold">Estado</label>
-                    <select name="estado" class="form-select" required>
-                        <option value="activo">Activo</option>
-                        <option value="cerrado">Cerrado</option>
-                    </select>
+                    <input type="text" class="form-control" value="Activo" disabled>
+                    <input type="hidden" name="estado" value="activo">
                 </div>
                 <div class="col-12 text-end">
                     <button type="submit" class="btn btn-success px-4">

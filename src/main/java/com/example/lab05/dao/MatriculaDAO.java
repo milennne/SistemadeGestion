@@ -25,7 +25,8 @@ public class MatriculaDAO {
 
     public List<Matricula> listar() throws Exception {
         List<Matricula> lista = new ArrayList<>();
-        String sql = "SELECT * FROM Matricula";
+        String sql = "SELECT * FROM Matricula WHERE estado <> 'anulado'";
+
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
@@ -43,4 +44,41 @@ public class MatriculaDAO {
         }
         return lista;
     }
+
+    public void actualizarEstado(int idMatricula, String nuevoEstado) throws Exception {
+        String sql = "UPDATE Matricula SET estado=? WHERE idMatricula=?";
+        try (Connection conn = DBConnection.getConnection()) {
+
+            // Actualizo el estado de la matrícula
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setString(1, nuevoEstado);
+                ps.setInt(2, idMatricula);
+                ps.executeUpdate();
+            }
+
+            // Ajusto los detalles según el nuevo estado
+            if ("retirado".equalsIgnoreCase(nuevoEstado)) {
+                String sqlDetalles = "UPDATE DetalleMatricula SET estado='retirado' WHERE idMatricula=?";
+                try (PreparedStatement ps = conn.prepareStatement(sqlDetalles)) {
+                    ps.setInt(1, idMatricula);
+                    ps.executeUpdate();
+                }
+            } else if ("anulado".equalsIgnoreCase(nuevoEstado)) {
+                String sqlDetalles = "DELETE FROM DetalleMatricula WHERE idMatricula=?";
+                try (PreparedStatement ps = conn.prepareStatement(sqlDetalles)) {
+                    ps.setInt(1, idMatricula);
+                    ps.executeUpdate();
+                }
+            } else if ("activo".equalsIgnoreCase(nuevoEstado)) {
+                String sqlDetalles = "UPDATE DetalleMatricula SET estado='matriculado' WHERE idMatricula=?";
+                try (PreparedStatement ps = conn.prepareStatement(sqlDetalles)) {
+                    ps.setInt(1, idMatricula);
+                    ps.executeUpdate();
+                }
+            }
+        }
+    }
+
+
+
 }

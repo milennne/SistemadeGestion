@@ -24,7 +24,10 @@ public class AlumnoDAO {
 
     public List<Alumno> listar() throws Exception {
         List<Alumno> lista = new ArrayList<>();
-        String sql = "SELECT * FROM Alumno";
+        String sql = "SELECT DISTINCT a.* " +
+                "FROM Alumno a " +
+                "LEFT JOIN Matricula m ON a.idAlumno = m.idAlumno " +
+                "WHERE m.idMatricula IS NULL OR m.estado <> 'anulado'";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
@@ -42,4 +45,6 @@ public class AlumnoDAO {
         }
         return lista;
     }
+
+
 }

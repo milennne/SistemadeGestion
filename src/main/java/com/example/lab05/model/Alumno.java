@@ -7,10 +7,8 @@ public class Alumno {
     private String dni;
     private String email;
 
-    // Constructor vacío
     public Alumno() {}
 
-    // Constructor con parámetros
     public Alumno(int idAlumno, String nombres, String apellidos, String dni, String email) {
         this.idAlumno = idAlumno;
         this.nombres = nombres;
